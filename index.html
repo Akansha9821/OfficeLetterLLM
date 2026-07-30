@@ -1,0 +1,2916 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OfficeLetterLLM</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --navy: #162c4d;
+        --blue: #376be4;
+        --soft: #edf2ff;
+        --ink: #172234;
+        --muted: #697588;
+        --line: #dce3ed;
+        --bg: #f3f6fa;
+        --white: #fff;
+        --green: #11845b;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "DM Sans", sans-serif;
+      }
+
+      .topbar {
+        min-height: 70px;
+        padding: 10px clamp(20px, 5vw, 72px);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        background: var(--navy);
+        color: white;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        font-size: 19px;
+        font-weight: 700;
+      }
+
+      .brand-mark {
+        display: grid;
+        place-items: center;
+        width: 38px;
+        height: 38px;
+        flex: 0 0 38px;
+        overflow: hidden;
+        border-radius: 10px;
+        background: var(--blue);
+        font-size: 24px;
+        line-height: 1;
+      }
+
+      .top-actions {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .auth-button {
+        padding: 8px 12px;
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        background: transparent;
+        color: white;
+      }
+      .auth-button.signup {
+        background: white;
+        color: var(--navy);
+      }
+      .user-badge {
+        display: none;
+        color: #dbe6fa;
+        font-size: 12px;
+      }
+      .user-badge.visible {
+        display: inline;
+      }
+
+      .top-note {
+        font-size: 13px;
+        color: #bdc8d8;
+      }
+
+      .language-control {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 9px;
+        border: 1px solid rgba(255, 255, 255, 0.22);
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .language-control > span {
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .goog-te-gadget {
+        height: 28px;
+        overflow: hidden;
+        color: transparent !important;
+        font-size: 0 !important;
+      }
+
+      .goog-te-gadget .goog-te-combo {
+        width: 170px;
+        margin: 0 !important;
+        padding: 5px 7px;
+        border: 0;
+        border-radius: 5px;
+        background: white;
+        color: var(--ink);
+        font:
+          12px "DM Sans",
+          sans-serif;
+      }
+
+      .goog-te-gadget a,
+      .goog-logo-link {
+        display: none !important;
+      }
+
+      .skiptranslate iframe {
+        visibility: hidden !important;
+      }
+
+      .shell {
+        width: min(1560px, calc(100% - 36px));
+        margin: 30px auto;
+      }
+
+      .intro {
+        margin-bottom: 22px;
+      }
+
+      .intro h1 {
+        margin: 0 0 7px;
+        color: var(--navy);
+        font:
+          700 clamp(30px, 4vw, 42px)/1.15 "Playfair Display",
+          serif;
+      }
+
+      .intro p {
+        margin: 0;
+        color: var(--muted);
+      }
+
+      body {
+        top: 0 !important;
+      }
+
+      .workspace {
+        display: grid;
+        grid-template-columns: minmax(370px, 470px) minmax(590px, 1fr);
+        gap: 26px;
+        align-items: start;
+      }
+
+      .panel {
+        border: 1px solid var(--line);
+        border-radius: 15px;
+        background: white;
+        box-shadow: 0 10px 30px rgba(22, 44, 77, 0.07);
+      }
+
+      .form-panel {
+        max-height: calc(100vh - 110px);
+        overflow: auto;
+        padding: 22px;
+        position: sticky;
+        top: 18px;
+      }
+
+      .form-panel::-webkit-scrollbar {
+        width: 7px;
+      }
+
+      .form-panel::-webkit-scrollbar-thumb {
+        border-radius: 10px;
+        background: #cbd4e0;
+      }
+
+      .form-title {
+        margin: 0 0 18px;
+        font-size: 18px;
+      }
+
+      .form-section {
+        margin-bottom: 12px;
+        border: 1px solid var(--line);
+        border-radius: 11px;
+        overflow: hidden;
+      }
+
+      .form-section summary {
+        padding: 14px 15px;
+        background: #f9fafc;
+        font-weight: 700;
+        font-size: 14px;
+        cursor: pointer;
+        list-style: none;
+      }
+
+      .form-section summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .form-section summary:after {
+        content: "+";
+        float: right;
+        color: var(--blue);
+        font-size: 18px;
+        line-height: 16px;
+      }
+
+      .form-section[open] summary:after {
+        content: "−";
+      }
+
+      .section-fields {
+        padding: 16px 15px 3px;
+      }
+
+      .field {
+        margin-bottom: 14px;
+      }
+
+      .row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #3d4858;
+      }
+
+      input,
+      textarea,
+      select {
+        width: 100%;
+        border: 1px solid #cdd6e2;
+        border-radius: 8px;
+        padding: 10px 11px;
+        background: #fbfcfe;
+        color: var(--ink);
+        font: inherit;
+        font-size: 13px;
+        outline: none;
+      }
+
+      textarea {
+        min-height: 80px;
+        resize: vertical;
+        line-height: 1.5;
+      }
+
+      input:focus,
+      textarea:focus,
+      select:focus {
+        border-color: var(--blue);
+        box-shadow: 0 0 0 3px rgba(55, 107, 228, 0.12);
+        background: #fff;
+      }
+
+      .readonly {
+        background: #eef2f6;
+        color: #334155;
+        font-weight: 700;
+      }
+
+      .hint {
+        margin: -7px 0 13px;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .align-box {
+        padding: 15px;
+        border: 1px solid #bfcdf0;
+        border-radius: 11px;
+        background: var(--soft);
+      }
+
+      .align-box h3 {
+        margin: 0 0 11px;
+        font-size: 14px;
+      }
+
+      .alignment {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 7px;
+        margin-top: 9px;
+      }
+
+      .alignment input {
+        position: absolute;
+        opacity: 0;
+      }
+
+      .align-choice {
+        margin: 0;
+        padding: 8px 3px;
+        border: 1px solid #ccd7ee;
+        border-radius: 7px;
+        background: white;
+        text-align: center;
+        cursor: pointer;
+        font-size: 11px;
+      }
+
+      .align-choice span {
+        display: block;
+        font-size: 17px;
+        line-height: 1;
+      }
+
+      .alignment input:checked + .align-choice {
+        border-color: var(--blue);
+        background: var(--blue);
+        color: white;
+      }
+
+      .actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 9px;
+        margin-top: 16px;
+      }
+
+      button {
+        border: 0;
+        border-radius: 8px;
+        padding: 11px 13px;
+        font:
+          600 13px "DM Sans",
+          sans-serif;
+        cursor: pointer;
+      }
+
+      .primary {
+        background: var(--blue);
+        color: white;
+      }
+
+      .secondary {
+        border: 1px solid var(--line);
+        background: white;
+        color: var(--ink);
+      }
+
+      .preview-panel {
+        padding: 17px;
+      }
+
+      .toolbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 3px 4px 15px;
+      }
+
+      .toolbar h2 {
+        margin: 0;
+        font-size: 16px;
+      }
+
+      .print {
+        background: var(--navy);
+        color: white;
+      }
+
+      .paper {
+        min-height: 1000px;
+        padding: clamp(40px, 5vw, 70px);
+        border: 1px solid #e5e9ef;
+        background: white;
+        box-shadow: 0 4px 14px rgba(23, 34, 52, 0.06);
+        font:
+          15px/1.65 Georgia,
+          "Times New Roman",
+          serif;
+      }
+
+      .letter-section {
+        transition:
+          outline 0.2s,
+          background 0.2s;
+      }
+
+      .letter-section.selected {
+        outline: 2px dashed #91a9e5;
+        outline-offset: 6px;
+        background: #f9fbff;
+      }
+
+      .letterhead {
+        display: flex;
+        justify-content: space-between;
+        gap: 30px;
+        padding-bottom: 20px;
+        border-bottom: 2px solid var(--navy);
+      }
+
+      .company {
+        margin: 0;
+        color: var(--navy);
+        font-size: 27px;
+      }
+
+      .meta {
+        text-align: right;
+        color: #566273;
+      }
+
+      .recipient {
+        margin: 28px 0;
+      }
+
+      .subject {
+        font-weight: 700;
+        text-decoration: underline;
+      }
+
+      .clause {
+        margin: 20px 0;
+      }
+
+      .clause h3 {
+        margin: 0 0 5px;
+        color: var(--navy);
+        font-size: 15px;
+      }
+
+      .preline {
+        white-space: pre-line;
+      }
+
+      .placeholder {
+        color: #9aa5b5;
+      }
+
+      .ctc-title {
+        margin: 32px 0 12px;
+        text-align: center;
+        color: var(--navy);
+        font-size: 19px;
+      }
+
+      .ctc-meta {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        margin-bottom: 14px;
+        gap: 6px 24px;
+      }
+
+      .ctc-table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 13px;
+      }
+
+      .ctc-table th,
+      .ctc-table td {
+        padding: 9px;
+        border: 1px solid #aeb8c6;
+        text-align: left;
+      }
+
+      .ctc-table th {
+        background: #eef2f7;
+        color: var(--navy);
+      }
+
+      .ctc-table td:last-child,
+      .ctc-table th:last-child {
+        text-align: right;
+      }
+
+      .ctc-table .total {
+        font-weight: 700;
+        background: #edf4ff;
+      }
+
+      .signatures {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 55px;
+        margin-top: 55px;
+      }
+
+      .signature-line {
+        padding-top: 8px;
+        border-top: 1px solid #596474;
+      }
+
+      .acceptance {
+        margin-top: 28px;
+      }
+
+      .toast {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        padding: 12px 17px;
+        border-radius: 8px;
+        background: var(--green);
+        color: white;
+        opacity: 0;
+        transform: translateY(10px);
+        transition: 0.25s;
+        pointer-events: none;
+      }
+
+      .toast.show {
+        opacity: 1;
+        transform: none;
+      }
+
+      .signature-image {
+        display: none;
+        max-width: 180px;
+        max-height: 70px;
+        margin: 0 0 7px;
+        object-fit: contain;
+      }
+
+      .signature-image.visible {
+        display: block;
+      }
+
+      .signature-pad {
+        width: 100%;
+        height: 150px;
+        border: 1px dashed #92a1b5;
+        border-radius: 8px;
+        background: white;
+        cursor: crosshair;
+        touch-action: none;
+      }
+
+      .pad-tools {
+        display: flex;
+        gap: 8px;
+        margin: -5px 0 14px;
+      }
+
+      .pad-tools button {
+        flex: 1;
+        padding: 8px;
+      }
+
+      .upload-note {
+        padding: 9px;
+        border-radius: 7px;
+        background: #f2f5f9;
+        color: var(--muted);
+        font-size: 11px;
+      }
+
+      .document-preview {
+        display: none;
+        margin-top: 24px;
+        padding-top: 18px;
+        border-top: 1px dashed #b5bfcc;
+      }
+
+      .document-preview.visible {
+        display: block;
+      }
+
+      .document-preview img {
+        display: block;
+        max-width: 100%;
+        max-height: 450px;
+        margin-top: 10px;
+        object-fit: contain;
+      }
+
+      .document-file {
+        margin-top: 9px;
+        padding: 10px;
+        border: 1px solid #ccd5e0;
+        border-radius: 6px;
+        background: #f8fafc;
+      }
+
+      .document-picker {
+        margin-bottom: 14px;
+        padding: 15px;
+        border: 1px solid #bfcdf0;
+        border-radius: 11px;
+        background: linear-gradient(135deg, #edf2ff, #f8faff);
+      }
+
+      .document-picker label {
+        color: var(--navy);
+        font-size: 13px;
+      }
+
+      .document-picker select {
+        border-color: #aebfe8;
+        background: white;
+        font-weight: 700;
+      }
+
+      .office-header {
+        display: flex;
+        justify-content: space-between;
+        gap: 25px;
+        margin-bottom: 26px;
+        padding-bottom: 17px;
+        border-bottom: 1px solid #9ba8b9;
+      }
+      .office-header h2 {
+        margin: 0;
+        color: var(--navy);
+        font-size: 22px;
+      }
+      .office-contact {
+        text-align: right;
+        color: #596474;
+        font-size: 12px;
+        white-space: pre-line;
+      }
+      .office-footer {
+        margin-top: 38px;
+        padding-top: 12px;
+        border-top: 1px solid #9ba8b9;
+        text-align: center;
+        color: #667386;
+        font-size: 11px;
+      }
+      .save-status {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .folder-button {
+        width: 100%;
+        margin-top: 8px;
+      }
+      dialog {
+        width: min(430px, calc(100% - 30px));
+        padding: 0;
+        border: 0;
+        border-radius: 14px;
+        box-shadow: 0 25px 70px rgba(8, 20, 40, 0.35);
+      }
+      dialog::backdrop {
+        background: rgba(10, 21, 38, 0.62);
+      }
+      .dialog-body {
+        padding: 25px;
+      }
+      .dialog-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+      .dialog-head h2 {
+        margin: 0;
+      }
+      .dialog-close {
+        padding: 5px 9px;
+        background: #eef2f6;
+        color: var(--ink);
+        font-size: 18px;
+      }
+      .dialog-message {
+        min-height: 18px;
+        color: #b42318;
+        font-size: 12px;
+      }
+
+      .doc-fields {
+        display: none;
+      }
+
+      .doc-fields.active {
+        display: block;
+      }
+
+      .document-template {
+        display: none;
+      }
+
+      .document-template.active {
+        display: block;
+      }
+
+      .document-title {
+        text-align: center;
+        margin: 0 0 30px;
+        color: var(--navy);
+        font-size: 25px;
+      }
+
+      .info-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px 25px;
+        margin: 22px 0;
+        padding: 15px;
+        border: 1px solid #cbd4df;
+        background: #f8fafc;
+      }
+
+      .checklist {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 18px 0;
+      }
+
+      .checklist th,
+      .checklist td {
+        padding: 9px;
+        border: 1px solid #aeb8c6;
+        text-align: left;
+      }
+
+      .check-box {
+        display: inline-block;
+        width: 15px;
+        height: 15px;
+        margin-right: 7px;
+        border: 1px solid #556274;
+        vertical-align: middle;
+      }
+
+      .policy-callout {
+        margin: 18px 0;
+        padding: 16px;
+        border-left: 4px solid var(--blue);
+        background: #f3f6fb;
+      }
+
+      .template-footer {
+        margin-top: 40px;
+        padding-top: 15px;
+        border-top: 1px solid #aeb8c6;
+      }
+
+      .offer-only.hidden {
+        display: none;
+      }
+
+      @media (max-width: 1050px) {
+        .workspace {
+          grid-template-columns: 1fr;
+        }
+
+        .form-panel {
+          max-height: none;
+          position: static;
+        }
+
+        .paper {
+          min-height: 700px;
+        }
+      }
+
+      @media (max-width: 700px) {
+        .topbar {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+
+        .top-actions {
+          width: 100%;
+          justify-content: space-between;
+        }
+
+        .goog-te-gadget .goog-te-combo {
+          width: min(170px, 42vw);
+        }
+      }
+
+      @media (max-width: 600px) {
+        .shell {
+          width: calc(100% - 20px);
+          margin: 18px auto;
+        }
+
+        .top-note {
+          display: none;
+        }
+
+        .row,
+        .ctc-meta,
+        .signatures {
+          grid-template-columns: 1fr;
+        }
+
+        .paper {
+          padding: 28px 22px;
+          font-size: 13px;
+        }
+
+        .letterhead {
+          display: block;
+        }
+
+        .meta {
+          margin-top: 15px;
+          text-align: left;
+        }
+
+        .alignment {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .logo-container {
+        /* background: #0d578a; */
+        padding: 20px 28px;
+        border-radius: 2px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: flex-end;
+        white-space: nowrap;
+      }
+
+      .office {
+        font-family: "Baloo 2", cursive;
+        font-size: 35px;
+        line-height: 0.8;
+        font-weight: 700;
+        color: #ffffff;
+        letter-spacing: -3px;
+      }
+
+      .letter {
+        font-family: "Playfair Display", serif;
+        font-size: 15px;
+        color: #ffffff;
+        margin-left: 8px;
+        /* margin-bottom: 3px; */
+      }
+      @media print {
+        body {
+          background: white;
+        }
+
+        .topbar,
+        .intro,
+        .form-panel,
+        .toolbar,
+        .toast,
+        .language-control {
+          display: none !important;
+        }
+
+        .shell,
+        .workspace,
+        .preview-panel {
+          display: block;
+          width: 100%;
+          margin: 0;
+          padding: 0;
+          border: 0;
+          box-shadow: none;
+        }
+
+        .paper {
+          min-height: 0;
+          padding: 16mm;
+          border: 0;
+          box-shadow: none;
+        }
+
+        .letter-section.selected {
+          outline: 0;
+          background: transparent;
+        }
+
+        @page {
+          size: A4;
+          margin: 0;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="topbar">
+      <!-- <div class="brand"><span class="brand-mark">✦</span> OfficeLetterLLM </div> -->
+      <div class="logo-container">
+        <div class="logo">
+          <span class="office">Office</span>
+          <span class="letter">LetterLLM</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="user-badge" id="userBadge"></span
+        ><button type="button" class="auth-button" id="loginButton">
+          Login</button
+        ><button type="button" class="auth-button signup" id="signupButton">
+          Sign up
+        </button>
+        <div class="language-control notranslate">
+          <span>Language</span>
+          <div id="google_translate_element"></div>
+        </div>
+      </div>
+    </header>
+    <main class="shell">
+      <div class="intro">
+        <h1>Offer Letter Generator</h1>
+        <p>
+          Complete the details, format individual sections, and create a
+          print-ready offer letter.
+        </p>
+      </div>
+      <div class="workspace">
+        <form class="panel form-panel" id="offerForm">
+          <h2 class="form-title">Offer details</h2>
+          <div class="document-picker">
+            <label for="documentType">Document to generate</label
+            ><select id="documentType">
+              <option value="offer">Offer &amp; Appointment Letter</option>
+              <option value="internship">Internship Letter</option>
+              <option value="exit">Employee Exit Form</option>
+              <option value="onboarding">Employee Onboarding Guide</option>
+              <option value="policy">Company Policy Document</option>
+            </select>
+          </div>
+          <details class="form-section" open>
+            <summary>Organisation header &amp; footer</summary>
+            <div class="section-fields">
+              <div class="field">
+                <label for="organisationAddress">Registered address</label
+                ><textarea
+                  id="organisationAddress"
+                  placeholder="Building, street, city, postal code"
+                ></textarea>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="organisationPhone">Phone</label
+                  ><input
+                    id="organisationPhone"
+                    placeholder="+91 00000 00000"
+                  />
+                </div>
+                <div class="field">
+                  <label for="organisationEmail">Email</label
+                  ><input
+                    id="organisationEmail"
+                    type="email"
+                    placeholder="hr@company.com"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="organisationWebsite">Website</label
+                ><input
+                  id="organisationWebsite"
+                  placeholder="www.company.com"
+                />
+              </div>
+              <div class="field">
+                <label for="copyrightText">Footer copyright</label
+                ><input id="copyrightText" placeholder="All rights reserved." />
+              </div>
+              <button
+                type="button"
+                class="secondary folder-button"
+                id="chooseFolder"
+              >
+                Choose project save folder
+              </button>
+              <p class="save-status" id="saveStatus">
+                Select the folder containing index.html. The browser will ask
+                for permission before writing files.
+              </p>
+            </div>
+          </details>
+          <details class="form-section" open>
+            <summary>Candidate &amp; appointment</summary>
+            <div class="section-fields">
+              <div class="field">
+                <label for="organisationName">Organisation name</label
+                ><input
+                  id="organisationName"
+                  placeholder="Organisation / company name"
+                  required
+                />
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="dateTime">Date &amp; time</label
+                  ><input id="dateTime" type="datetime-local" required />
+                </div>
+                <div class="field">
+                  <label for="location">Location</label
+                  ><input id="location" placeholder="Mumbai, India" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="candidateName">Candidate / employee name</label
+                ><input id="candidateName" placeholder="Full name" />
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="greeting">Greeting</label
+                  ><input id="greeting" value="Dear" />
+                </div>
+                <div class="field">
+                  <label for="appointmentLocation">Appointment location</label
+                  ><input
+                    id="appointmentLocation"
+                    placeholder="Office / branch"
+                  />
+                </div>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="designation">Position designation</label
+                  ><input id="designation" placeholder="Software Engineer" />
+                </div>
+                <div class="field">
+                  <label for="jobTitle">Position title</label
+                  ><input id="jobTitle" placeholder="Associate / Senior" />
+                </div>
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="commencementDate">Commencement date</label
+                  ><input id="commencementDate" type="date" />
+                </div>
+                <div class="field">
+                  <label for="probation">Probationary period</label
+                  ><input id="probation" placeholder="6 months" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="description">Description</label
+                ><textarea
+                  id="description"
+                  placeholder="Opening offer details and role summary"
+                ></textarea>
+              </div>
+            </div>
+          </details>
+
+          <details class="form-section offer-only">
+            <summary>Terms &amp; policies</summary>
+            <div class="section-fields">
+              <div class="field">
+                <label for="appraisal">Performance appraisal</label
+                ><textarea
+                  id="appraisal"
+                  placeholder="Appraisal cycle and eligibility details"
+                ></textarea>
+              </div>
+              <div class="field">
+                <label for="variablePolicy">Variable pay terms</label
+                ><textarea
+                  id="variablePolicy"
+                  placeholder="Performance-linked variable pay terms"
+                ></textarea>
+              </div>
+              <div class="field">
+                <label for="intellectualProperty"
+                  >Intellectual property / property of other employers</label
+                ><textarea
+                  id="intellectualProperty"
+                  placeholder="Ownership, confidentiality and prior-employer property terms"
+                ></textarea>
+              </div>
+              <div class="field">
+                <label for="conflict"
+                  >Conflict of interest &amp; other information</label
+                ><textarea
+                  id="conflict"
+                  placeholder="Conflict disclosure and other conditions"
+                ></textarea>
+              </div>
+              <div class="field">
+                <label for="acceptanceTerms">Acceptance terms</label
+                ><textarea
+                  id="acceptanceTerms"
+                  placeholder="Please sign and return this letter as confirmation of acceptance."
+                ></textarea>
+              </div>
+            </div>
+          </details>
+
+          <details class="form-section offer-only" open>
+            <summary>CTC breakup</summary>
+            <div class="section-fields">
+              <div class="row">
+                <div class="field">
+                  <label for="ctcName">Name</label
+                  ><input id="ctcName" placeholder="Defaults to candidate" />
+                </div>
+                <div class="field">
+                  <label for="ctcDesignation">Designation</label
+                  ><input
+                    id="ctcDesignation"
+                    placeholder="Defaults to position"
+                  />
+                </div>
+              </div>
+              <p class="hint">
+                Enter annual amounts. Calculated fields update automatically.
+              </p>
+              <div class="row">
+                <div class="field">
+                  <label for="basic">Basic salary (₹)</label
+                  ><input
+                    class="money"
+                    id="basic"
+                    type="number"
+                    min="0"
+                    step="1"
+                    value="0"
+                  />
+                </div>
+                <div class="field">
+                  <label for="hra">HRA (₹)</label
+                  ><input
+                    class="money"
+                    id="hra"
+                    type="number"
+                    min="0"
+                    step="1"
+                    value="0"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="special">Special allowance (₹)</label
+                ><input
+                  class="money"
+                  id="special"
+                  type="number"
+                  min="0"
+                  step="1"
+                  value="0"
+                />
+              </div>
+              <div class="field">
+                <label for="gross">Gross (A)</label
+                ><input class="readonly" id="gross" readonly value="₹0" />
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="gratuity">Gratuity contribution (₹)</label
+                  ><input
+                    class="money"
+                    id="gratuity"
+                    type="number"
+                    min="0"
+                    value="0"
+                  />
+                </div>
+                <div class="field">
+                  <label for="pf">PF contribution (₹)</label
+                  ><input
+                    class="money"
+                    id="pf"
+                    type="number"
+                    min="0"
+                    value="0"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="contributions">Gratuity + PF (B)</label
+                ><input
+                  class="readonly"
+                  id="contributions"
+                  readonly
+                  value="₹0"
+                />
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="variable">Variable pay (C) (₹)</label
+                  ><input
+                    class="money"
+                    id="variable"
+                    type="number"
+                    min="0"
+                    value="0"
+                  />
+                </div>
+                <div class="field">
+                  <label for="insurance">Insurance (₹)</label
+                  ><input
+                    class="money"
+                    id="insurance"
+                    type="number"
+                    min="0"
+                    value="0"
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="totalCtc">Total Annual CTC (A+B+C)</label
+                ><input class="readonly" id="totalCtc" readonly value="₹0" />
+              </div>
+            </div>
+          </details>
+
+          <div class="doc-fields" data-doc-fields="internship">
+            <details class="form-section" open>
+              <summary>Internship details</summary>
+              <div class="section-fields">
+                <div class="row">
+                  <div class="field">
+                    <label for="internDepartment">Department</label
+                    ><input id="internDepartment" placeholder="Engineering" />
+                  </div>
+                  <div class="field">
+                    <label for="internMentor">Reporting mentor</label
+                    ><input id="internMentor" placeholder="Mentor name" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="field">
+                    <label for="internStart">Start date</label
+                    ><input id="internStart" type="date" />
+                  </div>
+                  <div class="field">
+                    <label for="internEnd">End date</label
+                    ><input id="internEnd" type="date" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="field">
+                    <label for="internStipend">Monthly stipend (₹)</label
+                    ><input
+                      id="internStipend"
+                      type="number"
+                      min="0"
+                      value="0"
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="internHours">Working hours</label
+                    ><input id="internHours" placeholder="9:30 AM – 6:00 PM" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="internDuties"
+                    >Responsibilities &amp; learning objectives</label
+                  ><textarea
+                    id="internDuties"
+                    placeholder="Projects, responsibilities, deliverables and learning goals"
+                  ></textarea>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="doc-fields" data-doc-fields="exit">
+            <details class="form-section" open>
+              <summary>Exit details</summary>
+              <div class="section-fields">
+                <div class="row">
+                  <div class="field">
+                    <label for="employeeId">Employee ID</label
+                    ><input id="employeeId" placeholder="EMP-001" />
+                  </div>
+                  <div class="field">
+                    <label for="department">Department</label
+                    ><input id="department" placeholder="Department" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="field">
+                    <label for="lastWorkingDay">Last working day</label
+                    ><input id="lastWorkingDay" type="date" />
+                  </div>
+                  <div class="field">
+                    <label for="exitReason">Reason for leaving</label
+                    ><input
+                      id="exitReason"
+                      placeholder="Resignation / retirement"
+                    />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="exitFeedback">Exit feedback</label
+                  ><textarea
+                    id="exitFeedback"
+                    placeholder="Employee feedback and comments"
+                  ></textarea>
+                </div>
+                <div class="field">
+                  <label for="companyAssets">Company assets to return</label
+                  ><textarea
+                    id="companyAssets"
+                    placeholder="Laptop, ID card, access card, keys"
+                  ></textarea>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="doc-fields" data-doc-fields="onboarding">
+            <details class="form-section" open>
+              <summary>Onboarding guide details</summary>
+              <div class="section-fields">
+                <div class="row">
+                  <div class="field">
+                    <label for="onboardDepartment">Department</label
+                    ><input id="onboardDepartment" placeholder="Department" />
+                  </div>
+                  <div class="field">
+                    <label for="reportingManager">Reporting manager</label
+                    ><input id="reportingManager" placeholder="Manager name" />
+                  </div>
+                </div>
+                <div class="row">
+                  <div class="field">
+                    <label for="reportingTime">Reporting time</label
+                    ><input id="reportingTime" placeholder="9:30 AM" />
+                  </div>
+                  <div class="field">
+                    <label for="dressCode">Dress code</label
+                    ><input id="dressCode" placeholder="Business casual" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="firstDayPlan">First-day schedule</label
+                  ><textarea
+                    id="firstDayPlan"
+                    placeholder="Welcome meeting, HR orientation, team introduction"
+                  ></textarea>
+                </div>
+                <div class="field">
+                  <label for="requiredDocuments">Documents to bring</label
+                  ><textarea
+                    id="requiredDocuments"
+                    placeholder="Identity proof, address proof, bank details, certificates"
+                  ></textarea>
+                </div>
+                <div class="field">
+                  <label for="onboardContacts">Important contacts</label
+                  ><textarea
+                    id="onboardContacts"
+                    placeholder="HR, IT helpdesk and facilities contacts"
+                  ></textarea>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="doc-fields" data-doc-fields="policy">
+            <details class="form-section" open>
+              <summary>Policy details</summary>
+              <div class="section-fields">
+                <div class="field">
+                  <label for="policyName">Policy name</label
+                  ><input
+                    id="policyName"
+                    placeholder="Leave and Attendance Policy"
+                  />
+                </div>
+                <div class="row">
+                  <div class="field">
+                    <label for="policyVersion">Version</label
+                    ><input id="policyVersion" placeholder="1.0" />
+                  </div>
+                  <div class="field">
+                    <label for="policyEffectiveDate">Effective date</label
+                    ><input id="policyEffectiveDate" type="date" />
+                  </div>
+                </div>
+                <div class="field">
+                  <label for="policyPurpose">Purpose</label
+                  ><textarea
+                    id="policyPurpose"
+                    placeholder="Why this policy exists"
+                  ></textarea>
+                </div>
+                <div class="field">
+                  <label for="policyScope">Scope</label
+                  ><textarea
+                    id="policyScope"
+                    placeholder="Employees and situations covered"
+                  ></textarea>
+                </div>
+                <div class="field">
+                  <label for="policyRules">Policy rules and procedure</label
+                  ><textarea
+                    id="policyRules"
+                    placeholder="Enter each rule or procedure on a new line"
+                  ></textarea>
+                </div>
+                <div class="field">
+                  <label for="policyCompliance"
+                    >Compliance and consequences</label
+                  ><textarea
+                    id="policyCompliance"
+                    placeholder="Responsibilities, exceptions and non-compliance process"
+                  ></textarea>
+                </div>
+                <div class="row">
+                  <div class="field">
+                    <label for="policyOwner">Policy owner</label
+                    ><input id="policyOwner" placeholder="Human Resources" />
+                  </div>
+                  <div class="field">
+                    <label for="policyReviewDate">Review date</label
+                    ><input id="policyReviewDate" type="date" />
+                  </div>
+                </div>
+              </div>
+            </details>
+          </div>
+
+          <details class="form-section">
+            <summary>Signatures</summary>
+            <div class="section-fields">
+              <div class="field">
+                <label for="candidateSignature"
+                  >Candidate signature / typed name</label
+                ><input
+                  id="candidateSignature"
+                  placeholder="Candidate's signature name"
+                />
+              </div>
+              <div class="row">
+                <div class="field">
+                  <label for="issuerSignature"
+                    >Issuer signature / typed name</label
+                  ><input
+                    id="issuerSignature"
+                    placeholder="Authorized person"
+                  />
+                </div>
+                <div class="field">
+                  <label for="issuerDesignation">Issuer designation</label
+                  ><input id="issuerDesignation" placeholder="HR Manager" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="signatureTarget">Draw signature for</label
+                ><select id="signatureTarget">
+                  <option value="candidate">Candidate</option>
+                  <option value="issuer">Offer letter issuer</option>
+                </select>
+              </div>
+              <canvas
+                class="signature-pad"
+                id="signaturePad"
+                aria-label="Draw a signature"
+              ></canvas>
+              <p class="hint">
+                Use a mouse, stylus, or finger to sign inside the box.
+              </p>
+              <div class="pad-tools">
+                <button type="button" class="secondary" id="clearSignature">
+                  Clear drawing</button
+                ><button type="button" class="primary" id="saveSignature">
+                  Use signature
+                </button>
+              </div>
+              <div class="field">
+                <label for="handwrittenDocument"
+                  >Upload handwritten document</label
+                ><input
+                  id="handwrittenDocument"
+                  type="file"
+                  accept="image/*,.pdf,application/pdf"
+                />
+                <p class="upload-note">
+                  Image or PDF, maximum 5 MB. Images are included in the printed
+                  letter.
+                </p>
+              </div>
+            </div>
+          </details>
+
+          <div class="align-box">
+            <h3>Align selected content</h3>
+            <label for="sectionSelector">Select letter section</label
+            ><select id="sectionSelector"></select>
+            <div class="alignment">
+              <input
+                type="radio"
+                name="alignment"
+                id="left"
+                value="left"
+                checked
+              /><label for="left" class="align-choice"
+                ><span>≡</span>Left</label
+              >
+              <input
+                type="radio"
+                name="alignment"
+                id="center"
+                value="center"
+              /><label for="center" class="align-choice"
+                ><span>≡</span>Center</label
+              >
+              <input
+                type="radio"
+                name="alignment"
+                id="right"
+                value="right"
+              /><label for="right" class="align-choice"
+                ><span>≡</span>Right</label
+              >
+              <input
+                type="radio"
+                name="alignment"
+                id="justify"
+                value="justify"
+              /><label for="justify" class="align-choice"
+                ><span>☰</span>Justify</label
+              >
+            </div>
+          </div>
+          <div class="actions">
+            <button type="reset" class="secondary">Clear form</button
+            ><button type="submit" class="primary">Generate letter</button>
+          </div>
+        </form>
+
+        <section class="panel preview-panel">
+          <div class="toolbar">
+            <h2>Letter preview</h2>
+            <button type="button" class="print" id="printButton">
+              Print / Save PDF
+            </button>
+          </div>
+          <article class="paper" id="letter">
+            <header class="office-header">
+              <div>
+                <h2 data-out="organisationName">Organisation Name</h2>
+                <div class="preline" data-out="organisationAddress">
+                  Registered office address
+                </div>
+              </div>
+              <div class="office-contact">
+                <span data-out="organisationPhone">Phone</span><br /><span
+                  data-out="organisationEmail"
+                  >Email</span
+                ><br /><span data-out="organisationWebsite">Website</span>
+              </div>
+            </header>
+            <div class="document-template active" data-document="offer">
+              <section
+                class="letter-section"
+                data-section="header"
+                data-label="Letter header"
+              >
+                <div class="letterhead">
+                  <div>
+                    <h1 class="company">Offer of Employment</h1>
+                    <span>Appointment Letter</span>
+                  </div>
+                  <div class="meta">
+                    <div data-out="dateTime" class="placeholder">
+                      Date &amp; time
+                    </div>
+                    <div data-out="location" class="placeholder">Location</div>
+                  </div>
+                </div>
+              </section>
+              <section
+                class="letter-section recipient"
+                data-section="recipient"
+                data-label="Candidate details"
+              >
+                <strong data-out="candidateName" class="placeholder"
+                  >Candidate Name</strong
+                ><br /><span data-out="appointmentLocation" class="placeholder"
+                  >Appointment location</span
+                >
+              </section>
+              <section
+                class="letter-section"
+                data-section="opening"
+                data-label="Greeting &amp; description"
+              >
+                <p>
+                  <span data-out="greeting">Dear</span>
+                  <span data-out="candidateName" class="placeholder"
+                    >Candidate Name</span
+                  >,
+                </p>
+                <p class="subject">
+                  Subject: Offer for the position of
+                  <span data-out="designation" class="placeholder"
+                    >Designation</span
+                  >
+                </p>
+                <p class="preline" data-out="description">
+                  We are pleased to offer you an appointment with our
+                  organization.
+                </p>
+              </section>
+              <section
+                class="letter-section"
+                data-section="appointment"
+                data-label="Appointment terms"
+              >
+                <div class="clause">
+                  <h3>1. Appointment</h3>
+                  <p>
+                    You are appointed as
+                    <strong data-out="jobTitle" class="placeholder"
+                      >Title</strong
+                    >
+                    –
+                    <strong data-out="designation" class="placeholder"
+                      >Designation</strong
+                    >
+                    at
+                    <span data-out="appointmentLocation" class="placeholder"
+                      >appointment location</span
+                    >. Your employment will commence on
+                    <strong data-out="commencementDate" class="placeholder"
+                      >commencement date</strong
+                    >.
+                  </p>
+                </div>
+                <div class="clause">
+                  <h3>2. Probationary Period</h3>
+                  <p>
+                    Your initial probationary period will be
+                    <span data-out="probation" class="placeholder"
+                      >as communicated</span
+                    >, subject to company policy.
+                  </p>
+                </div>
+              </section>
+              <section
+                class="letter-section"
+                data-section="compensation"
+                data-label="Compensation"
+              >
+                <div class="clause">
+                  <h3>3. Compensation – Annual Remuneration Package</h3>
+                  <p>
+                    Your Total Annual CTC will be
+                    <strong data-money-out="total">₹0</strong>. The detailed
+                    compensation breakup forms part of this letter.
+                  </p>
+                </div>
+                <div class="clause">
+                  <h3>4. Performance Appraisal</h3>
+                  <p class="preline" data-out="appraisal">
+                    Performance will be reviewed in accordance with company
+                    policy.
+                  </p>
+                </div>
+                <div class="clause">
+                  <h3>5. Variable Pay</h3>
+                  <p class="preline" data-out="variablePolicy">
+                    Variable pay is performance-linked and subject to applicable
+                    company policy.
+                  </p>
+                </div>
+              </section>
+              <section
+                class="letter-section"
+                data-section="policies"
+                data-label="IP &amp; conflict clauses"
+              >
+                <div class="clause">
+                  <h3>
+                    6. Intellectual Property and Property of Other Employers
+                  </h3>
+                  <p class="preline" data-out="intellectualProperty">
+                    You must protect company intellectual property and must not
+                    use confidential information or property belonging to any
+                    current or previous employer.
+                  </p>
+                </div>
+                <div class="clause">
+                  <h3>7. Conflict of Interest &amp; Other Information</h3>
+                  <p class="preline" data-out="conflict">
+                    You must promptly disclose any actual or potential conflict
+                    of interest and ensure all information provided is complete
+                    and accurate.
+                  </p>
+                </div>
+              </section>
+              <section
+                class="letter-section"
+                data-section="ctc"
+                data-label="CTC breakup"
+              >
+                <h2 class="ctc-title">Annexure: Annual CTC Breakup</h2>
+                <div class="ctc-meta">
+                  <div>
+                    <strong>Name:</strong>
+                    <span data-out="ctcName" class="placeholder"
+                      >Candidate Name</span
+                    >
+                  </div>
+                  <div>
+                    <strong>Designation:</strong>
+                    <span data-out="ctcDesignation" class="placeholder"
+                      >Designation</span
+                    >
+                  </div>
+                </div>
+                <table class="ctc-table">
+                  <thead>
+                    <tr>
+                      <th>Component</th>
+                      <th>Annual Amount</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>Basic Salary</td>
+                      <td data-money-out="basic">₹0</td>
+                    </tr>
+                    <tr>
+                      <td>HRA</td>
+                      <td data-money-out="hra">₹0</td>
+                    </tr>
+                    <tr>
+                      <td>Special Allowance</td>
+                      <td data-money-out="special">₹0</td>
+                    </tr>
+                    <tr class="total">
+                      <td>Gross (A)</td>
+                      <td data-money-out="gross">₹0</td>
+                    </tr>
+                    <tr>
+                      <td>Gratuity Contribution</td>
+                      <td data-money-out="gratuity">₹0</td>
+                    </tr>
+                    <tr>
+                      <td>PF Contribution</td>
+                      <td data-money-out="pf">₹0</td>
+                    </tr>
+                    <tr class="total">
+                      <td>Gratuity + PF (B)</td>
+                      <td data-money-out="contributions">₹0</td>
+                    </tr>
+                    <tr>
+                      <td>Variable Pay (C)</td>
+                      <td data-money-out="variable">₹0</td>
+                    </tr>
+                    <tr class="total">
+                      <td>Total Annual CTC (A+B+C)</td>
+                      <td data-money-out="total">₹0</td>
+                    </tr>
+                    <tr>
+                      <td>Insurance</td>
+                      <td data-money-out="insurance">₹0</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </section>
+              <section
+                class="letter-section acceptance"
+                data-section="acceptance"
+                data-label="Acceptance &amp; signatures"
+              >
+                <h3>Acceptance</h3>
+                <p class="preline" data-out="acceptanceTerms">
+                  Please sign and return a copy of this letter as confirmation
+                  of your acceptance.
+                </p>
+                <div class="signatures">
+                  <div class="signature-line">
+                    <img
+                      class="signature-image candidate-drawn"
+                      alt="Candidate drawn signature"
+                    /><strong data-out="candidateSignature" class="placeholder"
+                      >Candidate signature</strong
+                    ><br />Candidate
+                  </div>
+                  <div class="signature-line">
+                    <img
+                      class="signature-image issuer-drawn"
+                      alt="Issuer drawn signature"
+                    /><strong data-out="issuerSignature" class="placeholder"
+                      >Authorized signature</strong
+                    ><br /><span data-out="issuerDesignation"
+                      >Offer issuing authority</span
+                    >
+                  </div>
+                </div>
+                <div class="document-preview">
+                  <strong>Attached handwritten document</strong>
+                  <div class="document-content"></div>
+                </div>
+              </section>
+            </div>
+
+            <div class="document-template" data-document="internship">
+              <section
+                class="letter-section"
+                data-section="intern-header"
+                data-label="Internship header"
+              >
+                <div class="letterhead">
+                  <div>
+                    <h1 class="company">Internship Offer Letter</h1>
+                    <span>Internship Programme</span>
+                  </div>
+                  <div class="meta">
+                    <div data-out="dateTime">Date</div>
+                    <div data-out="location">Location</div>
+                  </div>
+                </div>
+              </section>
+              <section
+                class="letter-section"
+                data-section="intern-letter"
+                data-label="Internship letter"
+              >
+                <h2 class="document-title">Internship Offer Letter</h2>
+                <p>
+                  <span data-out="greeting">Dear</span>
+                  <strong data-out="candidateName">Candidate Name</strong>,
+                </p>
+                <p>
+                  We are pleased to offer you an internship in the
+                  <strong data-out="internDepartment">Department</strong>
+                  department at
+                  <span data-out="organisationName">our organisation</span>,
+                  from <strong data-out="internStart">start date</strong> to
+                  <strong data-out="internEnd">end date</strong>.
+                </p>
+                <div class="info-grid">
+                  <div>
+                    <strong>Position:</strong>
+                    <span data-out="designation">Intern</span>
+                  </div>
+                  <div>
+                    <strong>Mentor:</strong>
+                    <span data-out="internMentor">Reporting mentor</span>
+                  </div>
+                  <div>
+                    <strong>Monthly stipend:</strong> ₹<span
+                      data-out="internStipend"
+                      >0</span
+                    >
+                  </div>
+                  <div>
+                    <strong>Working hours:</strong>
+                    <span data-out="internHours">As assigned</span>
+                  </div>
+                </div>
+                <h3>Responsibilities &amp; Learning Objectives</h3>
+                <p class="preline" data-out="internDuties">
+                  Responsibilities and learning objectives will be assigned by
+                  your mentor.
+                </p>
+                <p>
+                  This internship does not create an employer–employee
+                  relationship or guarantee future employment. You must maintain
+                  confidentiality and follow all workplace policies.
+                </p>
+              </section>
+              <section
+                class="letter-section template-footer"
+                data-section="intern-sign"
+                data-label="Internship signatures"
+              >
+                <div class="signatures">
+                  <div class="signature-line">
+                    <img
+                      class="signature-image candidate-drawn"
+                      alt="Candidate signature"
+                    /><span data-out="candidateSignature"
+                      >Candidate acceptance</span
+                    ><br />Intern
+                  </div>
+                  <div class="signature-line">
+                    <img
+                      class="signature-image issuer-drawn"
+                      alt="Issuer signature"
+                    /><span data-out="issuerSignature"
+                      >Authorized signatory</span
+                    ><br /><span data-out="issuerDesignation"
+                      >Human Resources</span
+                    >
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="document-template" data-document="exit">
+              <section
+                class="letter-section"
+                data-section="exit-header"
+                data-label="Exit form header"
+              >
+                <div class="letterhead">
+                  <div>
+                    <h1 class="company">Employee Exit Form</h1>
+                    <span>Human Resources</span>
+                  </div>
+                  <div class="meta" data-out="dateTime">Date</div>
+                </div>
+                <h2 class="document-title">
+                  Employee Exit &amp; Clearance Form
+                </h2>
+              </section>
+              <section
+                class="letter-section"
+                data-section="exit-details"
+                data-label="Employee exit details"
+              >
+                <div class="info-grid">
+                  <div>
+                    <strong>Employee:</strong>
+                    <span data-out="candidateName">Employee name</span>
+                  </div>
+                  <div>
+                    <strong>Employee ID:</strong>
+                    <span data-out="employeeId">Employee ID</span>
+                  </div>
+                  <div>
+                    <strong>Designation:</strong>
+                    <span data-out="designation">Designation</span>
+                  </div>
+                  <div>
+                    <strong>Department:</strong>
+                    <span data-out="department">Department</span>
+                  </div>
+                  <div>
+                    <strong>Last working day:</strong>
+                    <span data-out="lastWorkingDay">Date</span>
+                  </div>
+                  <div>
+                    <strong>Reason:</strong>
+                    <span data-out="exitReason">Reason for leaving</span>
+                  </div>
+                </div>
+                <h3>Employee Feedback</h3>
+                <p class="preline" data-out="exitFeedback">
+                  Feedback and comments
+                </p>
+                <h3>Company Assets to Return</h3>
+                <p class="preline" data-out="companyAssets">
+                  Laptop, ID card, access card and other assigned property
+                </p>
+              </section>
+              <section
+                class="letter-section"
+                data-section="clearance"
+                data-label="Exit clearance checklist"
+              >
+                <h3>Department Clearance</h3>
+                <table class="checklist">
+                  <tr>
+                    <th>Area</th>
+                    <th>Clearance</th>
+                    <th>Remarks / Signature</th>
+                  </tr>
+                  <tr>
+                    <td>Reporting Manager</td>
+                    <td><span class="check-box"></span>Cleared</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Information Technology</td>
+                    <td><span class="check-box"></span>Cleared</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Finance &amp; Payroll</td>
+                    <td><span class="check-box"></span>Cleared</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Administration / Facilities</td>
+                    <td><span class="check-box"></span>Cleared</td>
+                    <td></td>
+                  </tr>
+                  <tr>
+                    <td>Human Resources</td>
+                    <td><span class="check-box"></span>Cleared</td>
+                    <td></td>
+                  </tr>
+                </table>
+                <div class="signatures">
+                  <div class="signature-line">
+                    <img
+                      class="signature-image candidate-drawn"
+                      alt="Employee signature"
+                    /><span data-out="candidateSignature"
+                      >Employee signature</span
+                    >
+                  </div>
+                  <div class="signature-line">
+                    <img
+                      class="signature-image issuer-drawn"
+                      alt="HR signature"
+                    /><span data-out="issuerSignature">HR approval</span>
+                  </div>
+                </div>
+              </section>
+            </div>
+
+            <div class="document-template" data-document="onboarding">
+              <section
+                class="letter-section"
+                data-section="onboard-header"
+                data-label="Welcome header"
+              >
+                <div class="letterhead">
+                  <div>
+                    <h1 class="company">Onboarding Guide</h1>
+                    <span>New Employee Experience</span>
+                  </div>
+                  <div class="meta" data-out="location">Office location</div>
+                </div>
+                <h2 class="document-title">Welcome &amp; Onboarding Guide</h2>
+                <p>
+                  Welcome,
+                  <strong data-out="candidateName">New team member</strong>!
+                  This guide will help you prepare for a smooth first day.
+                </p>
+              </section>
+              <section
+                class="letter-section"
+                data-section="first-day"
+                data-label="First-day information"
+              >
+                <div class="info-grid">
+                  <div>
+                    <strong>Role:</strong>
+                    <span data-out="designation">Designation</span>
+                  </div>
+                  <div>
+                    <strong>Department:</strong>
+                    <span data-out="onboardDepartment">Department</span>
+                  </div>
+                  <div>
+                    <strong>Joining date:</strong>
+                    <span data-out="commencementDate">Date</span>
+                  </div>
+                  <div>
+                    <strong>Reporting time:</strong>
+                    <span data-out="reportingTime">Time</span>
+                  </div>
+                  <div>
+                    <strong>Manager:</strong>
+                    <span data-out="reportingManager">Manager</span>
+                  </div>
+                  <div>
+                    <strong>Dress code:</strong>
+                    <span data-out="dressCode">Dress code</span>
+                  </div>
+                </div>
+                <h3>Your First-Day Plan</h3>
+                <p class="preline" data-out="firstDayPlan">
+                  Welcome, HR orientation, system setup and team introduction.
+                </p>
+              </section>
+              <section
+                class="letter-section"
+                data-section="onboard-checklist"
+                data-label="Onboarding checklist"
+              >
+                <h3>Documents to Bring</h3>
+                <div
+                  class="policy-callout preline"
+                  data-out="requiredDocuments"
+                >
+                  Identity proof, address proof, bank details and educational
+                  certificates.
+                </div>
+                <h3>New Joiner Checklist</h3>
+                <table class="checklist">
+                  <tr>
+                    <td>
+                      <span class="check-box"></span>Submit employment documents
+                    </td>
+                    <td>
+                      <span class="check-box"></span>Collect ID and access card
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="check-box"></span>Complete payroll details
+                    </td>
+                    <td>
+                      <span class="check-box"></span>Set up email and systems
+                    </td>
+                  </tr>
+                  <tr>
+                    <td>
+                      <span class="check-box"></span>Read company policies
+                    </td>
+                    <td>
+                      <span class="check-box"></span>Meet manager and team
+                    </td>
+                  </tr>
+                </table>
+                <h3>Important Contacts</h3>
+                <p class="preline" data-out="onboardContacts">
+                  HR, IT helpdesk and facilities contact information.
+                </p>
+              </section>
+            </div>
+
+            <div class="document-template" data-document="policy">
+              <section
+                class="letter-section"
+                data-section="policy-header"
+                data-label="Policy header"
+              >
+                <div class="letterhead">
+                  <div>
+                    <h1 class="company">Company Policy</h1>
+                    <span>Official Policy Document</span>
+                  </div>
+                  <div class="meta">
+                    <div>
+                      Version: <span data-out="policyVersion">1.0</span>
+                    </div>
+                    <div>
+                      Effective:
+                      <span data-out="policyEffectiveDate">Date</span>
+                    </div>
+                  </div>
+                </div>
+                <h2 class="document-title" data-out="policyName">
+                  Company Policy
+                </h2>
+                <div class="info-grid">
+                  <div>
+                    <strong>Policy owner:</strong>
+                    <span data-out="policyOwner">Human Resources</span>
+                  </div>
+                  <div>
+                    <strong>Review date:</strong>
+                    <span data-out="policyReviewDate">Review date</span>
+                  </div>
+                </div>
+              </section>
+              <section
+                class="letter-section"
+                data-section="policy-body"
+                data-label="Policy content"
+              >
+                <h3>1. Purpose</h3>
+                <p class="preline" data-out="policyPurpose">
+                  This policy establishes clear and consistent workplace
+                  expectations.
+                </p>
+                <h3>2. Scope</h3>
+                <p class="preline" data-out="policyScope">
+                  This policy applies to all employees and relevant workplace
+                  participants.
+                </p>
+                <h3>3. Policy Rules &amp; Procedure</h3>
+                <div class="policy-callout preline" data-out="policyRules">
+                  Enter the policy rules and procedures.
+                </div>
+                <h3>4. Compliance &amp; Consequences</h3>
+                <p class="preline" data-out="policyCompliance">
+                  Employees are responsible for understanding and complying with
+                  this policy. Violations will be handled under applicable
+                  company procedures.
+                </p>
+              </section>
+              <section
+                class="letter-section template-footer"
+                data-section="policy-approval"
+                data-label="Policy approval"
+              >
+                <p>Approved and issued by:</p>
+                <div class="signatures">
+                  <div></div>
+                  <div class="signature-line">
+                    <img
+                      class="signature-image issuer-drawn"
+                      alt="Approver signature"
+                    /><strong data-out="issuerSignature"
+                      >Authorized approver</strong
+                    ><br /><span data-out="issuerDesignation">Designation</span>
+                  </div>
+                </div>
+              </section>
+            </div>
+            <footer class="office-footer">
+              © <span id="copyrightYear"></span>
+              <span data-out="organisationName">Organisation Name</span>.
+              <span data-out="copyrightText">All rights reserved.</span>
+            </footer>
+          </article>
+        </section>
+      </div>
+    </main>
+    <div class="toast" id="toast">Offer letter generated successfully.</div>
+    <dialog id="authDialog">
+      <form class="dialog-body" id="authForm" method="dialog">
+        <div class="dialog-head">
+          <h2 id="authTitle">Login</h2>
+          <button type="button" class="dialog-close" id="closeAuth">×</button>
+        </div>
+        <input type="hidden" id="authMode" value="login" />
+        <div class="field" id="authNameField">
+          <label for="authName">Full name</label
+          ><input id="authName" autocomplete="name" />
+        </div>
+        <div class="field">
+          <label for="authEmail">Email address</label
+          ><input id="authEmail" type="email" autocomplete="email" required />
+        </div>
+        <div class="field">
+          <label for="authPassword">Password</label
+          ><input
+            id="authPassword"
+            type="password"
+            minlength="6"
+            autocomplete="current-password"
+            required
+          />
+        </div>
+        <p class="dialog-message" id="authMessage"></p>
+        <button
+          type="submit"
+          class="primary"
+          style="width: 100%"
+          id="authSubmit"
+        >
+          Login
+        </button>
+        <p class="hint" style="margin-top: 12px">
+          Accounts and records are stored only in this browser. Use a server
+          database for production or shared access.
+        </p>
+      </form>
+    </dialog>
+    <script>
+      const form = document.getElementById("offerForm"),
+        moneyIds = [
+          "basic",
+          "hra",
+          "special",
+          "gratuity",
+          "pf",
+          "variable",
+          "insurance",
+        ];
+      const fallback = {
+        organisationName: "Organisation Name",
+        organisationAddress: "Registered office address",
+        organisationPhone: "Phone",
+        organisationEmail: "Email",
+        organisationWebsite: "Website",
+        copyrightText: "All rights reserved.",
+        dateTime: "Date & time",
+        location: "Location",
+        candidateName: "Candidate Name",
+        greeting: "Dear",
+        appointmentLocation: "Appointment location",
+        designation: "Designation",
+        jobTitle: "Title",
+        commencementDate: "commencement date",
+        probation: "as communicated",
+        description:
+          "We are pleased to offer you an appointment with our organization.",
+        appraisal:
+          "Performance will be reviewed in accordance with company policy.",
+        variablePolicy:
+          "Variable pay is performance-linked and subject to applicable company policy.",
+        intellectualProperty:
+          "You must protect company intellectual property and must not use confidential information or property belonging to any current or previous employer.",
+        conflict:
+          "You must promptly disclose any actual or potential conflict of interest and ensure all information provided is complete and accurate.",
+        acceptanceTerms:
+          "Please sign and return a copy of this letter as confirmation of your acceptance.",
+        candidateSignature: "Candidate signature",
+        issuerSignature: "Authorized signature",
+        issuerDesignation: "Offer issuing authority",
+        ctcName: "Candidate Name",
+        ctcDesignation: "Designation",
+      };
+      Object.assign(fallback, {
+        internDepartment: "Department",
+        internMentor: "Reporting mentor",
+        internStart: "Start date",
+        internEnd: "End date",
+        internStipend: "0",
+        internHours: "As assigned",
+        internDuties:
+          "Responsibilities and learning objectives will be assigned by your mentor.",
+        employeeId: "Employee ID",
+        department: "Department",
+        lastWorkingDay: "Last working day",
+        exitReason: "Reason for leaving",
+        exitFeedback: "Feedback and comments",
+        companyAssets:
+          "Laptop, ID card, access card and other assigned property",
+        onboardDepartment: "Department",
+        reportingManager: "Manager",
+        reportingTime: "Reporting time",
+        dressCode: "Dress code",
+        firstDayPlan:
+          "Welcome, HR orientation, system setup and team introduction.",
+        requiredDocuments:
+          "Identity proof, address proof, bank details and educational certificates.",
+        onboardContacts: "HR, IT helpdesk and facilities contact information.",
+        policyName: "Company Policy",
+        policyVersion: "1.0",
+        policyEffectiveDate: "Effective date",
+        policyPurpose:
+          "This policy establishes clear and consistent workplace expectations.",
+        policyScope:
+          "This policy applies to all employees and relevant workplace participants.",
+        policyRules: "Enter the policy rules and procedures.",
+        policyCompliance:
+          "Employees are responsible for understanding and complying with this policy.",
+        policyOwner: "Human Resources",
+        policyReviewDate: "Review date",
+      });
+      const formatMoney = (n) =>
+        new Intl.NumberFormat("en-IN", {
+          style: "currency",
+          currency: "INR",
+          maximumFractionDigits: 0,
+        }).format(n || 0);
+      const formatDate = (value, withTime = false) => {
+        if (!value) return "";
+        const options = withTime
+          ? { dateStyle: "long", timeStyle: "short" }
+          : { dateStyle: "long" };
+        return new Intl.DateTimeFormat("en-IN", options).format(
+          new Date(value),
+        );
+      };
+      function updateField(id) {
+        const el = document.getElementById(id);
+        if (!el) return;
+        let value = el.value.trim();
+        if (id === "dateTime") value = formatDate(value, true);
+        if (
+          [
+            "commencementDate",
+            "internStart",
+            "internEnd",
+            "lastWorkingDay",
+            "policyEffectiveDate",
+            "policyReviewDate",
+          ].includes(id)
+        )
+          value = formatDate(value);
+        document.querySelectorAll(`[data-out="${id}"]`).forEach((out) => {
+          out.textContent = value || fallback[id] || out.dataset.empty || "";
+          out.classList.toggle("placeholder", !value);
+        });
+        if (
+          id === "candidateName" &&
+          !document.getElementById("ctcName").value
+        ) {
+          document.querySelectorAll('[data-out="ctcName"]').forEach((x) => {
+            x.textContent = value || fallback.ctcName;
+            x.classList.toggle("placeholder", !value);
+          });
+        }
+        if (
+          id === "designation" &&
+          !document.getElementById("ctcDesignation").value
+        ) {
+          document
+            .querySelectorAll('[data-out="ctcDesignation"]')
+            .forEach((x) => {
+              x.textContent = value || fallback.ctcDesignation;
+              x.classList.toggle("placeholder", !value);
+            });
+        }
+      }
+      function calculate() {
+        const n = (id) =>
+            Math.max(0, Number(document.getElementById(id).value) || 0),
+          gross = n("basic") + n("hra") + n("special"),
+          contributions = n("gratuity") + n("pf"),
+          total = gross + contributions + n("variable");
+        document.getElementById("gross").value = formatMoney(gross);
+        document.getElementById("contributions").value =
+          formatMoney(contributions);
+        document.getElementById("totalCtc").value = formatMoney(total);
+        const values = {
+          basic: n("basic"),
+          hra: n("hra"),
+          special: n("special"),
+          gratuity: n("gratuity"),
+          pf: n("pf"),
+          variable: n("variable"),
+          insurance: n("insurance"),
+          gross,
+          contributions,
+          total,
+        };
+        Object.entries(values).forEach(([key, value]) =>
+          document
+            .querySelectorAll(`[data-money-out="${key}"]`)
+            .forEach((x) => (x.textContent = formatMoney(value))),
+        );
+      }
+      const textInputs = [
+        ...form.querySelectorAll(
+          'input:not(.money):not([readonly]):not([type="radio"]):not([type="file"]),textarea',
+        ),
+      ];
+      textInputs.forEach((el) =>
+        el.addEventListener("input", () => updateField(el.id)),
+      );
+      moneyIds.forEach((id) =>
+        document.getElementById(id).addEventListener("input", calculate),
+      );
+      const selector = document.getElementById("sectionSelector"),
+        sections = [...document.querySelectorAll(".letter-section")],
+        documentType = document.getElementById("documentType");
+      function activeSections() {
+        return [
+          ...document
+            .querySelector(
+              `.document-template[data-document="${documentType.value}"]`,
+            )
+            .querySelectorAll(".letter-section"),
+        ];
+      }
+      function populateSections() {
+        selector.replaceChildren();
+        activeSections().forEach((s) =>
+          selector.add(new Option(s.dataset.label, s.dataset.section)),
+        );
+        showSelected();
+      }
+      function selectedSection() {
+        return document.querySelector(`[data-section="${selector.value}"]`);
+      }
+      function showSelected() {
+        sections.forEach((s) =>
+          s.classList.toggle("selected", s === selectedSection()),
+        );
+        const current = selectedSection();
+        if (!current) return;
+        const align = current.style.textAlign || "left";
+        document.querySelector(
+          `input[name="alignment"][value="${align}"]`,
+        ).checked = true;
+      }
+      function switchDocument() {
+        const type = documentType.value;
+        document
+          .querySelectorAll(".document-template")
+          .forEach((x) =>
+            x.classList.toggle("active", x.dataset.document === type),
+          );
+        document
+          .querySelectorAll(".doc-fields")
+          .forEach((x) =>
+            x.classList.toggle("active", x.dataset.docFields === type),
+          );
+        document
+          .querySelectorAll(".offer-only")
+          .forEach((x) => x.classList.toggle("hidden", type !== "offer"));
+        document.querySelector(".form-title").textContent =
+          documentType.options[documentType.selectedIndex].text;
+        populateSections();
+      }
+      documentType.addEventListener("change", switchDocument);
+      selector.addEventListener("change", showSelected);
+      document.querySelectorAll('input[name="alignment"]').forEach((r) =>
+        r.addEventListener("change", () => {
+          const current = selectedSection();
+          if (current) current.style.textAlign = r.value;
+        }),
+      );
+      sections.forEach((s) =>
+        s.addEventListener("click", () => {
+          if (!s.closest(".document-template").classList.contains("active"))
+            return;
+          selector.value = s.dataset.section;
+          showSelected();
+        }),
+      );
+      const canvas = document.getElementById("signaturePad"),
+        ctx = canvas.getContext("2d");
+      let drawing = false,
+        hasDrawing = false,
+        documentUrl = "";
+      function sizeCanvas() {
+        const saved = hasDrawing ? canvas.toDataURL() : null,
+          ratio = Math.max(devicePixelRatio || 1, 1),
+          rect = canvas.getBoundingClientRect();
+        canvas.width = rect.width * ratio;
+        canvas.height = 150 * ratio;
+        ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+        ctx.lineWidth = 2;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.strokeStyle = "#172234";
+        if (saved) {
+          const image = new Image();
+          image.onload = () => ctx.drawImage(image, 0, 0, rect.width, 150);
+          image.src = saved;
+        }
+      }
+      function point(event) {
+        const rect = canvas.getBoundingClientRect(),
+          touch = event.touches?.[0] || event.changedTouches?.[0] || event;
+        return { x: touch.clientX - rect.left, y: touch.clientY - rect.top };
+      }
+      function startDraw(event) {
+        event.preventDefault();
+        drawing = true;
+        hasDrawing = true;
+        const p = point(event);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      }
+      function draw(event) {
+        if (!drawing) return;
+        event.preventDefault();
+        const p = point(event);
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      }
+      function stopDraw() {
+        drawing = false;
+      }
+      canvas.addEventListener("pointerdown", startDraw);
+      canvas.addEventListener("pointermove", draw);
+      window.addEventListener("pointerup", stopDraw);
+      window.addEventListener("resize", sizeCanvas);
+      function clearPad() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        hasDrawing = false;
+      }
+      document
+        .getElementById("clearSignature")
+        .addEventListener("click", clearPad);
+      document.getElementById("saveSignature").addEventListener("click", () => {
+        if (!hasDrawing) {
+          alert("Please draw a signature first.");
+          return;
+        }
+        const target = document.getElementById("signatureTarget").value,
+          data = canvas.toDataURL("image/png");
+        document.querySelectorAll(`.${target}-drawn`).forEach((image) => {
+          image.src = data;
+          image.classList.add("visible");
+        });
+        clearPad();
+      });
+      document
+        .getElementById("handwrittenDocument")
+        .addEventListener("change", (event) => {
+          const file = event.target.files[0],
+            previews = document.querySelectorAll(".document-preview"),
+            contents = document.querySelectorAll(".document-content");
+          if (documentUrl) URL.revokeObjectURL(documentUrl);
+          contents.forEach((x) => x.replaceChildren());
+          previews.forEach((x) => x.classList.remove("visible"));
+          if (!file) return;
+          if (file.size > 5 * 1024 * 1024) {
+            alert("Please select a document smaller than 5 MB.");
+            event.target.value = "";
+            return;
+          }
+          documentUrl = URL.createObjectURL(file);
+          contents.forEach((content) => {
+            if (file.type.startsWith("image/")) {
+              const image = new Image();
+              image.src = documentUrl;
+              image.alt = "Uploaded handwritten document";
+              content.append(image);
+            } else {
+              const note = document.createElement("div");
+              note.className = "document-file";
+              note.textContent = `PDF attached: ${file.name} (open the original file to view its pages)`;
+              content.append(note);
+            }
+          });
+          previews.forEach((x) => x.classList.add("visible"));
+        });
+      let saveDirectory = null,
+        currentUser = JSON.parse(
+          localStorage.getItem("offercraft_session") || "null",
+        );
+      const safeName = (value) =>
+        (value || "document")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/^-|-$/g, "")
+          .slice(0, 60) || "document";
+      function downloadBlob(blob, name) {
+        const link = document.createElement("a");
+        link.href = URL.createObjectURL(blob);
+        link.download = name;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(link.href), 1500);
+      }
+      function collectRecord() {
+        const record = {
+          generatedAt: new Date().toISOString(),
+          generatedByName: currentUser?.name || "Guest",
+          generatedByEmail: currentUser?.email || "",
+          documentType: documentType.value,
+          documentTitle: documentType.options[documentType.selectedIndex].text,
+        };
+        form.querySelectorAll("input,textarea,select").forEach((el) => {
+          if (
+            !el.id ||
+            ["file", "radio", "password"].includes(el.type) ||
+            ["sectionSelector", "signatureTarget", "documentType"].includes(
+              el.id,
+            )
+          )
+            return;
+          record[el.id] = el.value;
+        });
+        record.gross = document.getElementById("gross").value;
+        record.contributions = document.getElementById("contributions").value;
+        record.totalCtc = document.getElementById("totalCtc").value;
+        record.candidateDrawnSignature = !!document.querySelector(
+          ".candidate-drawn.visible",
+        );
+        record.issuerDrawnSignature = !!document.querySelector(
+          ".issuer-drawn.visible",
+        );
+        record.handwrittenDocument =
+          document.getElementById("handwrittenDocument").files[0]?.name || "";
+        return record;
+      }
+      function csvFrom(records) {
+        const keys = [...new Set(records.flatMap(Object.keys))],
+          quote = (value) => `"${String(value ?? "").replace(/"/g, '""')}"`;
+        return (
+          "\uFEFF" +
+          [
+            keys.map(quote).join(","),
+            ...records.map((row) =>
+              keys.map((key) => quote(row[key])).join(","),
+            ),
+          ].join("\r\n")
+        );
+      }
+      function printableHtml() {
+        const clone = document.getElementById("letter").cloneNode(true);
+        clone
+          .querySelectorAll(".document-template:not(.active)")
+          .forEach((x) => x.remove());
+        clone
+          .querySelectorAll(".selected")
+          .forEach((x) => x.classList.remove("selected"));
+        const styles = document.querySelector("style").textContent;
+        return `<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${documentType.options[documentType.selectedIndex].text}</title><style>${styles}body{background:white}.paper{margin:auto;max-width:850px;box-shadow:none}</style></head><body>${clone.outerHTML}</body></html>`;
+      }
+      async function writeFile(name, blob) {
+        const handle = await saveDirectory.getFileHandle(name, {
+            create: true,
+          }),
+          writer = await handle.createWritable();
+        await writer.write(blob);
+        await writer.close();
+      }
+      async function saveGeneratedFiles() {
+        if (!saveDirectory)
+          throw new Error(
+            "Select the project save folder before generating the document.",
+          );
+        const record = collectRecord(),
+          records = JSON.parse(
+            localStorage.getItem("offercraft_records") || "[]",
+          );
+        records.push(record);
+        localStorage.setItem("offercraft_records", JSON.stringify(records));
+        const stamp = new Date().toISOString().replace(/[:.]/g, "-"),
+          base = `${safeName(documentType.value)}-${safeName(document.getElementById("candidateName").value || document.getElementById("policyName").value)}-${stamp}`,
+          letterBlob = new Blob([printableHtml()], {
+            type: "text/html;charset=utf-8",
+          }),
+          csvBlob = new Blob([csvFrom(records)], {
+            type: "text/csv;charset=utf-8",
+          });
+        await writeFile(`${base}.html`, letterBlob);
+        await writeFile("offercraft-records.csv", csvBlob);
+        return `Saved ${base}.html and offercraft-records.csv inside ${saveDirectory.name}.`;
+      }
+      async function selectSaveDirectory() {
+        if (!window.showDirectoryPicker) {
+          throw new Error(
+            "Direct folder saving is not supported by this browser. Open this page in Chrome or Edge and select the folder containing index.html.",
+          );
+        }
+        saveDirectory = await window.showDirectoryPicker({ mode: "readwrite" });
+        document.getElementById("saveStatus").textContent =
+          `Files will be saved inside: ${saveDirectory.name}`;
+        return saveDirectory;
+      }
+      document
+        .getElementById("chooseFolder")
+        .addEventListener("click", async () => {
+          try {
+            await selectSaveDirectory();
+          } catch (error) {
+            if (error.name !== "AbortError") {
+              document.getElementById("saveStatus").textContent = error.message;
+              alert(error.message);
+            }
+          }
+        });
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!form.reportValidity()) return;
+        const submit = form.querySelector('[type="submit"]'),
+          toast = document.getElementById("toast");
+        try {
+          if (!saveDirectory) await selectSaveDirectory();
+        } catch (error) {
+          if (error.name !== "AbortError") alert(error.message);
+          return;
+        }
+        textInputs.forEach((x) => updateField(x.id));
+        calculate();
+        submit.disabled = true;
+        submit.textContent = "Saving…";
+        try {
+          toast.textContent = await saveGeneratedFiles();
+          toast.classList.add("show");
+          setTimeout(() => toast.classList.remove("show"), 3200);
+        } catch (error) {
+          alert(`The files could not be saved: ${error.message}`);
+        } finally {
+          submit.disabled = false;
+          submit.textContent = "Generate letter";
+        }
+        if (innerWidth < 1050)
+          document
+            .querySelector(".preview-panel")
+            .scrollIntoView({ behavior: "smooth" });
+      });
+      const authDialog = document.getElementById("authDialog"),
+        authForm = document.getElementById("authForm"),
+        authMessage = document.getElementById("authMessage");
+      async function passwordHash(value) {
+        if (crypto.subtle) {
+          const bytes = await crypto.subtle.digest(
+            "SHA-256",
+            new TextEncoder().encode(value),
+          );
+          return [...new Uint8Array(bytes)]
+            .map((x) => x.toString(16).padStart(2, "0"))
+            .join("");
+        }
+        return btoa(unescape(encodeURIComponent(value)));
+      }
+      function updateUserBar() {
+        const badge = document.getElementById("userBadge");
+        badge.textContent = currentUser ? `Signed in: ${currentUser.name}` : "";
+        badge.classList.toggle("visible", !!currentUser);
+        document.getElementById("loginButton").textContent = currentUser
+          ? "Log out"
+          : "Login";
+        document.getElementById("signupButton").style.display = currentUser
+          ? "none"
+          : "";
+      }
+      function openAuth(mode) {
+        authForm.reset();
+        document.getElementById("authMode").value = mode;
+        document.getElementById("authTitle").textContent =
+          mode === "signup" ? "Create account" : "Login";
+        document.getElementById("authSubmit").textContent =
+          mode === "signup" ? "Sign up" : "Login";
+        document.getElementById("authNameField").style.display =
+          mode === "signup" ? "block" : "none";
+        document.getElementById("authName").required = mode === "signup";
+        document.getElementById("authPassword").autocomplete =
+          mode === "signup" ? "new-password" : "current-password";
+        authMessage.textContent = "";
+        authDialog.showModal();
+      }
+      document.getElementById("loginButton").addEventListener("click", () => {
+        if (currentUser) {
+          currentUser = null;
+          localStorage.removeItem("offercraft_session");
+          updateUserBar();
+          return;
+        }
+        openAuth("login");
+      });
+      document
+        .getElementById("signupButton")
+        .addEventListener("click", () => openAuth("signup"));
+      document
+        .getElementById("closeAuth")
+        .addEventListener("click", () => authDialog.close());
+      authForm.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        if (!authForm.reportValidity()) return;
+        const mode = document.getElementById("authMode").value,
+          email = document
+            .getElementById("authEmail")
+            .value.trim()
+            .toLowerCase(),
+          password = await passwordHash(
+            document.getElementById("authPassword").value,
+          ),
+          accounts = JSON.parse(
+            localStorage.getItem("offercraft_accounts") || "[]",
+          );
+        if (mode === "signup") {
+          if (accounts.some((x) => x.email === email)) {
+            authMessage.textContent =
+              "An account with this email already exists.";
+            return;
+          }
+          currentUser = {
+            name: document.getElementById("authName").value.trim(),
+            email,
+          };
+          accounts.push({ ...currentUser, password });
+          localStorage.setItem("offercraft_accounts", JSON.stringify(accounts));
+        } else {
+          const account = accounts.find(
+            (x) => x.email === email && x.password === password,
+          );
+          if (!account) {
+            authMessage.textContent = "Incorrect email address or password.";
+            return;
+          }
+          currentUser = { name: account.name, email: account.email };
+        }
+        localStorage.setItem("offercraft_session", JSON.stringify(currentUser));
+        updateUserBar();
+        authDialog.close();
+      });
+      form.addEventListener("reset", () =>
+        setTimeout(() => {
+          textInputs.forEach((x) => updateField(x.id));
+          calculate();
+          sections.forEach((x) => (x.style.textAlign = ""));
+          clearPad();
+          document.querySelectorAll(".signature-image").forEach((x) => {
+            x.removeAttribute("src");
+            x.classList.remove("visible");
+          });
+          document
+            .querySelectorAll(".document-content")
+            .forEach((x) => x.replaceChildren());
+          document
+            .querySelectorAll(".document-preview")
+            .forEach((x) => x.classList.remove("visible"));
+          if (documentUrl) {
+            URL.revokeObjectURL(documentUrl);
+            documentUrl = "";
+          }
+          switchDocument();
+        }, 0),
+      );
+      document
+        .getElementById("printButton")
+        .addEventListener("click", () => window.print());
+      const now = new Date();
+      now.setMinutes(now.getMinutes() - now.getTimezoneOffset());
+      document.getElementById("dateTime").value = now
+        .toISOString()
+        .slice(0, 16);
+      document.getElementById("copyrightYear").textContent =
+        new Date().getFullYear();
+      updateField("dateTime");
+      calculate();
+      switchDocument();
+      sizeCanvas();
+      updateUserBar();
+      function googleTranslateElementInit() {
+        new google.translate.TranslateElement(
+          {
+            pageLanguage: "en",
+            autoDisplay: false,
+            layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+          },
+          "google_translate_element",
+        );
+      }
+    </script>
+    <script
+      src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"
+      async
+    ></script>
+  </body>
+</html>

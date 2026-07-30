@@ -1,0 +1,917 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Offer & Appointment Letter</title><style>
+        :root {
+            --navy: #162c4d;
+            --blue: #376be4;
+            --soft: #edf2ff;
+            --ink: #172234;
+            --muted: #697588;
+            --line: #dce3ed;
+            --bg: #f3f6fa;
+            --white: #fff;
+            --green: #11845b
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: var(--bg);
+            color: var(--ink);
+            font-family: "DM Sans", sans-serif
+        }
+
+        .topbar {
+            min-height: 70px;
+            padding: 10px clamp(20px, 5vw, 72px);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            background: var(--navy);
+            color: white
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            font-size: 19px;
+            font-weight: 700
+        }
+
+        .brand-mark {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: var(--blue)
+        }
+
+        .top-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .auth-button { padding: 8px 12px; border: 1px solid rgba(255,255,255,.3); background: transparent; color: white }
+        .auth-button.signup { background: white; color: var(--navy) }
+        .user-badge { display: none; color: #dbe6fa; font-size: 12px }
+        .user-badge.visible { display: inline }
+
+        .top-note {
+            font-size: 13px;
+            color: #bdc8d8
+        }
+
+        .language-control {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 9px;
+            border: 1px solid rgba(255, 255, 255, .22);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, .08)
+        }
+
+        .language-control>span {
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap
+        }
+
+        .goog-te-gadget {
+            height: 28px;
+            overflow: hidden;
+            color: transparent !important;
+            font-size: 0 !important
+        }
+
+        .goog-te-gadget .goog-te-combo {
+            width: 170px;
+            margin: 0 !important;
+            padding: 5px 7px;
+            border: 0;
+            border-radius: 5px;
+            background: white;
+            color: var(--ink);
+            font: 12px "DM Sans", sans-serif
+        }
+
+        .goog-te-gadget a,
+        .goog-logo-link {
+            display: none !important
+        }
+
+        .skiptranslate iframe {
+            visibility: hidden !important
+        }
+
+        .shell {
+            width: min(1560px, calc(100% - 36px));
+            margin: 30px auto
+        }
+
+        .intro {
+            margin-bottom: 22px
+        }
+
+        .intro h1 {
+            margin: 0 0 7px;
+            color: var(--navy);
+            font: 700 clamp(30px, 4vw, 42px)/1.15 "Playfair Display", serif
+        }
+
+        .intro p {
+            margin: 0;
+            color: var(--muted)
+        }
+
+        body {
+            top: 0 !important
+        }
+
+        .workspace {
+            display: grid;
+            grid-template-columns: minmax(370px, 470px) minmax(590px, 1fr);
+            gap: 26px;
+            align-items: start
+        }
+
+        .panel {
+            border: 1px solid var(--line);
+            border-radius: 15px;
+            background: white;
+            box-shadow: 0 10px 30px rgba(22, 44, 77, .07)
+        }
+
+        .form-panel {
+            max-height: calc(100vh - 110px);
+            overflow: auto;
+            padding: 22px;
+            position: sticky;
+            top: 18px
+        }
+
+        .form-panel::-webkit-scrollbar {
+            width: 7px
+        }
+
+        .form-panel::-webkit-scrollbar-thumb {
+            border-radius: 10px;
+            background: #cbd4e0
+        }
+
+        .form-title {
+            margin: 0 0 18px;
+            font-size: 18px
+        }
+
+        .form-section {
+            margin-bottom: 12px;
+            border: 1px solid var(--line);
+            border-radius: 11px;
+            overflow: hidden
+        }
+
+        .form-section summary {
+            padding: 14px 15px;
+            background: #f9fafc;
+            font-weight: 700;
+            font-size: 14px;
+            cursor: pointer;
+            list-style: none
+        }
+
+        .form-section summary::-webkit-details-marker {
+            display: none
+        }
+
+        .form-section summary:after {
+            content: "+";
+            float: right;
+            color: var(--blue);
+            font-size: 18px;
+            line-height: 16px
+        }
+
+        .form-section[open] summary:after {
+            content: "−"
+        }
+
+        .section-fields {
+            padding: 16px 15px 3px
+        }
+
+        .field {
+            margin-bottom: 14px
+        }
+
+        .row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #3d4858
+        }
+
+        input,
+        textarea,
+        select {
+            width: 100%;
+            border: 1px solid #cdd6e2;
+            border-radius: 8px;
+            padding: 10px 11px;
+            background: #fbfcfe;
+            color: var(--ink);
+            font: inherit;
+            font-size: 13px;
+            outline: none
+        }
+
+        textarea {
+            min-height: 80px;
+            resize: vertical;
+            line-height: 1.5
+        }
+
+        input:focus,
+        textarea:focus,
+        select:focus {
+            border-color: var(--blue);
+            box-shadow: 0 0 0 3px rgba(55, 107, 228, .12);
+            background: #fff
+        }
+
+        .readonly {
+            background: #eef2f6;
+            color: #334155;
+            font-weight: 700
+        }
+
+        .hint {
+            margin: -7px 0 13px;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .align-box {
+            padding: 15px;
+            border: 1px solid #bfcdf0;
+            border-radius: 11px;
+            background: var(--soft)
+        }
+
+        .align-box h3 {
+            margin: 0 0 11px;
+            font-size: 14px
+        }
+
+        .alignment {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 7px;
+            margin-top: 9px
+        }
+
+        .alignment input {
+            position: absolute;
+            opacity: 0
+        }
+
+        .align-choice {
+            margin: 0;
+            padding: 8px 3px;
+            border: 1px solid #ccd7ee;
+            border-radius: 7px;
+            background: white;
+            text-align: center;
+            cursor: pointer;
+            font-size: 11px
+        }
+
+        .align-choice span {
+            display: block;
+            font-size: 17px;
+            line-height: 1
+        }
+
+        .alignment input:checked+.align-choice {
+            border-color: var(--blue);
+            background: var(--blue);
+            color: white
+        }
+
+        .actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 9px;
+            margin-top: 16px
+        }
+
+        button {
+            border: 0;
+            border-radius: 8px;
+            padding: 11px 13px;
+            font: 600 13px "DM Sans", sans-serif;
+            cursor: pointer
+        }
+
+        .primary {
+            background: var(--blue);
+            color: white
+        }
+
+        .secondary {
+            border: 1px solid var(--line);
+            background: white;
+            color: var(--ink)
+        }
+
+        .preview-panel {
+            padding: 17px
+        }
+
+        .toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 3px 4px 15px
+        }
+
+        .toolbar h2 {
+            margin: 0;
+            font-size: 16px
+        }
+
+        .print {
+            background: var(--navy);
+            color: white
+        }
+
+        .paper {
+            min-height: 1000px;
+            padding: clamp(40px, 5vw, 70px);
+            border: 1px solid #e5e9ef;
+            background: white;
+            box-shadow: 0 4px 14px rgba(23, 34, 52, .06);
+            font: 15px/1.65 Georgia, "Times New Roman", serif
+        }
+
+        .letter-section {
+            transition: outline .2s, background .2s
+        }
+
+        .letter-section.selected {
+            outline: 2px dashed #91a9e5;
+            outline-offset: 6px;
+            background: #f9fbff
+        }
+
+        .letterhead {
+            display: flex;
+            justify-content: space-between;
+            gap: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--navy)
+        }
+
+        .company {
+            margin: 0;
+            color: var(--navy);
+            font-size: 27px
+        }
+
+        .meta {
+            text-align: right;
+            color: #566273
+        }
+
+        .recipient {
+            margin: 28px 0
+        }
+
+        .subject {
+            font-weight: 700;
+            text-decoration: underline
+        }
+
+        .clause {
+            margin: 20px 0
+        }
+
+        .clause h3 {
+            margin: 0 0 5px;
+            color: var(--navy);
+            font-size: 15px
+        }
+
+        .preline {
+            white-space: pre-line
+        }
+
+        .placeholder {
+            color: #9aa5b5
+        }
+
+        .ctc-title {
+            margin: 32px 0 12px;
+            text-align: center;
+            color: var(--navy);
+            font-size: 19px
+        }
+
+        .ctc-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            margin-bottom: 14px;
+            gap: 6px 24px
+        }
+
+        .ctc-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px
+        }
+
+        .ctc-table th,
+        .ctc-table td {
+            padding: 9px;
+            border: 1px solid #aeb8c6;
+            text-align: left
+        }
+
+        .ctc-table th {
+            background: #eef2f7;
+            color: var(--navy)
+        }
+
+        .ctc-table td:last-child,
+        .ctc-table th:last-child {
+            text-align: right
+        }
+
+        .ctc-table .total {
+            font-weight: 700;
+            background: #edf4ff
+        }
+
+        .signatures {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 55px;
+            margin-top: 55px
+        }
+
+        .signature-line {
+            padding-top: 8px;
+            border-top: 1px solid #596474
+        }
+
+        .acceptance {
+            margin-top: 28px
+        }
+
+        .toast {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            padding: 12px 17px;
+            border-radius: 8px;
+            background: var(--green);
+            color: white;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: .25s;
+            pointer-events: none
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: none
+        }
+
+        .signature-image {
+            display: none;
+            max-width: 180px;
+            max-height: 70px;
+            margin: 0 0 7px;
+            object-fit: contain
+        }
+
+        .signature-image.visible {
+            display: block
+        }
+
+        .signature-pad {
+            width: 100%;
+            height: 150px;
+            border: 1px dashed #92a1b5;
+            border-radius: 8px;
+            background: white;
+            cursor: crosshair;
+            touch-action: none
+        }
+
+        .pad-tools {
+            display: flex;
+            gap: 8px;
+            margin: -5px 0 14px
+        }
+
+        .pad-tools button {
+            flex: 1;
+            padding: 8px
+        }
+
+        .upload-note {
+            padding: 9px;
+            border-radius: 7px;
+            background: #f2f5f9;
+            color: var(--muted);
+            font-size: 11px
+        }
+
+        .document-preview {
+            display: none;
+            margin-top: 24px;
+            padding-top: 18px;
+            border-top: 1px dashed #b5bfcc
+        }
+
+        .document-preview.visible {
+            display: block
+        }
+
+        .document-preview img {
+            display: block;
+            max-width: 100%;
+            max-height: 450px;
+            margin-top: 10px;
+            object-fit: contain
+        }
+
+        .document-file {
+            margin-top: 9px;
+            padding: 10px;
+            border: 1px solid #ccd5e0;
+            border-radius: 6px;
+            background: #f8fafc
+        }
+
+        .document-picker {
+            margin-bottom: 14px;
+            padding: 15px;
+            border: 1px solid #bfcdf0;
+            border-radius: 11px;
+            background: linear-gradient(135deg, #edf2ff, #f8faff)
+        }
+
+        .document-picker label {
+            color: var(--navy);
+            font-size: 13px
+        }
+
+        .document-picker select {
+            border-color: #aebfe8;
+            background: white;
+            font-weight: 700
+        }
+
+        .office-header { display:flex; justify-content:space-between; gap:25px; margin-bottom:26px; padding-bottom:17px; border-bottom:1px solid #9ba8b9 }
+        .office-header h2 { margin:0; color:var(--navy); font-size:22px }
+        .office-contact { text-align:right; color:#596474; font-size:12px; white-space:pre-line }
+        .office-footer { margin-top:38px; padding-top:12px; border-top:1px solid #9ba8b9; text-align:center; color:#667386; font-size:11px }
+        .save-status { margin:8px 0 0; color:var(--muted); font-size:11px }
+        .folder-button { width:100%; margin-top:8px }
+        dialog { width:min(430px,calc(100% - 30px)); padding:0; border:0; border-radius:14px; box-shadow:0 25px 70px rgba(8,20,40,.35) }
+        dialog::backdrop { background:rgba(10,21,38,.62) }
+        .dialog-body { padding:25px }.dialog-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:18px }.dialog-head h2 { margin:0 }.dialog-close { padding:5px 9px; background:#eef2f6; color:var(--ink); font-size:18px }.dialog-message { min-height:18px; color:#b42318; font-size:12px }
+
+        .doc-fields {
+            display: none
+        }
+
+        .doc-fields.active {
+            display: block
+        }
+
+        .document-template {
+            display: none
+        }
+
+        .document-template.active {
+            display: block
+        }
+
+        .document-title {
+            text-align: center;
+            margin: 0 0 30px;
+            color: var(--navy);
+            font-size: 25px
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 25px;
+            margin: 22px 0;
+            padding: 15px;
+            border: 1px solid #cbd4df;
+            background: #f8fafc
+        }
+
+        .checklist {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 18px 0
+        }
+
+        .checklist th,
+        .checklist td {
+            padding: 9px;
+            border: 1px solid #aeb8c6;
+            text-align: left
+        }
+
+        .check-box {
+            display: inline-block;
+            width: 15px;
+            height: 15px;
+            margin-right: 7px;
+            border: 1px solid #556274;
+            vertical-align: middle
+        }
+
+        .policy-callout {
+            margin: 18px 0;
+            padding: 16px;
+            border-left: 4px solid var(--blue);
+            background: #f3f6fb
+        }
+
+        .template-footer {
+            margin-top: 40px;
+            padding-top: 15px;
+            border-top: 1px solid #aeb8c6
+        }
+
+        .offer-only.hidden {
+            display: none
+        }
+
+        @media(max-width:1050px) {
+            .workspace {
+                grid-template-columns: 1fr
+            }
+
+            .form-panel {
+                max-height: none;
+                position: static
+            }
+
+            .paper {
+                min-height: 700px
+            }
+        }
+
+        @media(max-width:700px) {
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column
+            }
+
+            .top-actions {
+                width: 100%;
+                justify-content: space-between
+            }
+
+            .goog-te-gadget .goog-te-combo {
+                width: min(170px, 42vw)
+            }
+        }
+
+        @media(max-width:600px) {
+            .shell {
+                width: calc(100% - 20px);
+                margin: 18px auto
+            }
+
+            .top-note {
+                display: none
+            }
+
+            .row,
+            .ctc-meta,
+            .signatures {
+                grid-template-columns: 1fr
+            }
+
+            .paper {
+                padding: 28px 22px;
+                font-size: 13px
+            }
+
+            .letterhead {
+                display: block
+            }
+
+            .meta {
+                margin-top: 15px;
+                text-align: left
+            }
+
+            .alignment {
+                grid-template-columns: 1fr 1fr
+            }
+        }
+
+        @media print {
+            body {
+                background: white
+            }
+
+            .topbar,
+            .intro,
+            .form-panel,
+            .toolbar,
+            .toast,
+            .language-control {
+                display: none !important
+            }
+
+            .shell,
+            .workspace,
+            .preview-panel {
+                display: block;
+                width: 100%;
+                margin: 0;
+                padding: 0;
+                border: 0;
+                box-shadow: none
+            }
+
+            .paper {
+                min-height: 0;
+                padding: 16mm;
+                border: 0;
+                box-shadow: none
+            }
+
+            .letter-section.selected {
+                outline: 0;
+                background: transparent
+            }
+
+            @page {
+                size: A4;
+                margin: 0
+            }
+        }
+    body{background:white}.paper{margin:auto;max-width:850px;box-shadow:none}</style></head><body><article class="paper" id="letter">
+                    <header class="office-header">
+                        <div><h2 data-out="organisationName">Test Organisation</h2><div class="preline" data-out="organisationAddress">Building Adress test</div></div>
+                        <div class="office-contact"><span data-out="organisationPhone">9821916413</span><br><span data-out="organisationEmail" class="">admin@rpps.com</span><br><span data-out="organisationWebsite">opa-factory.com</span></div>
+                    </header>
+                    <div class="document-template active" data-document="offer">
+                        <section class="letter-section" data-section="header" data-label="Letter header">
+                            <div class="letterhead">
+                                <div>
+                                    <h1 class="company">Offer of Employment</h1><span>Appointment Letter</span>
+                                </div>
+                                <div class="meta">
+                                    <div data-out="dateTime" class="">21 July 2026 at 10:08 pm</div>
+                                    <div data-out="location" class="">test city</div>
+                                </div>
+                            </div>
+                        </section>
+                        <section class="letter-section recipient" data-section="recipient" data-label="Candidate details"><strong data-out="candidateName" class="">Test Employee</strong><br><span data-out="appointmentLocation" class="placeholder">Appointment location</span></section>
+                        <section class="letter-section" data-section="opening" data-label="Greeting &amp; description">
+                            <p><span data-out="greeting" class="">Hi</span> <span data-out="candidateName" class="">Test Employee</span>,</p>
+                            <p class="subject">Subject: Offer for the position of <span data-out="designation" class="">Test Engineer</span></p>
+                            <p class="preline placeholder" data-out="description">We are pleased to offer you an appointment with our organization.</p>
+                        </section>
+                        <section class="letter-section" data-section="appointment" data-label="Appointment terms">
+                            <div class="clause">
+                                <h3>1. Appointment</h3>
+                                <p>You are appointed as <strong data-out="jobTitle" class="">Senior</strong> –
+                                    <strong data-out="designation" class="">Test Engineer</strong> at <span data-out="appointmentLocation" class="placeholder">Appointment location</span>.
+                                    Your employment will commence on <strong data-out="commencementDate" class="">20 July 2026</strong>.</p>
+                            </div>
+                            <div class="clause">
+                                <h3>2. Probationary Period</h3>
+                                <p>Your initial probationary period will be <span data-out="probation" class="">2 Month</span>, subject to company policy.</p>
+                            </div>
+                        </section>
+                        <section class="letter-section" data-section="compensation" data-label="Compensation">
+                            <div class="clause">
+                                <h3>3. Compensation – Annual Remuneration Package</h3>
+                                <p>Your Total Annual CTC will be <strong data-money-out="total">₹7,51,993</strong>. The
+                                    detailed compensation breakup forms part of this letter.</p>
+                            </div>
+                            <div class="clause">
+                                <h3>4. Performance Appraisal</h3>
+                                <p class="preline placeholder" data-out="appraisal">Performance will be reviewed in accordance with company policy.</p>
+                            </div>
+                            <div class="clause">
+                                <h3>5. Variable Pay</h3>
+                                <p class="preline placeholder" data-out="variablePolicy">Variable pay is performance-linked and subject to applicable company policy.</p>
+                            </div>
+                        </section>
+                        <section class="letter-section" data-section="policies" data-label="IP &amp; conflict clauses">
+                            <div class="clause">
+                                <h3>6. Intellectual Property and Property of Other Employers</h3>
+                                <p class="preline placeholder" data-out="intellectualProperty">You must protect company intellectual property and must not use confidential information or property belonging to any current or previous employer.</p>
+                            </div>
+                            <div class="clause">
+                                <h3>7. Conflict of Interest &amp; Other Information</h3>
+                                <p class="preline placeholder" data-out="conflict">You must promptly disclose any actual or potential conflict of interest and ensure all information provided is complete and accurate.</p>
+                            </div>
+                        </section>
+                        <section class="letter-section" data-section="ctc" data-label="CTC breakup">
+                            <h2 class="ctc-title">Annexure: Annual CTC Breakup</h2>
+                            <div class="ctc-meta">
+                                <div><strong>Name:</strong> <span data-out="ctcName" class="">Test Candidate</span></div>
+                                <div><strong>Designation:</strong> <span data-out="ctcDesignation" class="">Test Designation</span></div>
+                            </div>
+                            <table class="ctc-table">
+                                <thead>
+                                    <tr>
+                                        <th>Component</th>
+                                        <th>Annual Amount</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Basic Salary</td>
+                                        <td data-money-out="basic">₹10,000</td>
+                                    </tr>
+                                    <tr>
+                                        <td>HRA</td>
+                                        <td data-money-out="hra">₹12,399</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Special Allowance</td>
+                                        <td data-money-out="special">₹1,45,890</td>
+                                    </tr>
+                                    <tr class="total">
+                                        <td>Gross (A)</td>
+                                        <td data-money-out="gross">₹1,68,289</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Gratuity Contribution</td>
+                                        <td data-money-out="gratuity">₹5,67,890</td>
+                                    </tr>
+                                    <tr>
+                                        <td>PF Contribution</td>
+                                        <td data-money-out="pf">₹3,434</td>
+                                    </tr>
+                                    <tr class="total">
+                                        <td>Gratuity + PF (B)</td>
+                                        <td data-money-out="contributions">₹5,71,324</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Variable Pay (C)</td>
+                                        <td data-money-out="variable">₹12,380</td>
+                                    </tr>
+                                    <tr class="total">
+                                        <td>Total Annual CTC (A+B+C)</td>
+                                        <td data-money-out="total">₹7,51,993</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Insurance</td>
+                                        <td data-money-out="insurance">₹3,843</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </section>
+                        <section class="letter-section acceptance" data-section="acceptance" data-label="Acceptance &amp; signatures">
+                            <h3>Acceptance</h3>
+                            <p class="preline placeholder" data-out="acceptanceTerms">Please sign and return a copy of this letter as confirmation of your acceptance.</p>
+                            <div class="signatures">
+                                <div class="signature-line"><img class="signature-image candidate-drawn" alt="Candidate drawn signature"><strong data-out="candidateSignature" class="">Test Signature</strong><br>Candidate</div>
+                                <div class="signature-line"><img class="signature-image issuer-drawn" alt="Issuer drawn signature"><strong data-out="issuerSignature" class="placeholder">Authorized signature</strong><br><span data-out="issuerDesignation" class="placeholder">Offer issuing authority</span></div>
+                            </div>
+                            <div class="document-preview"><strong>Attached handwritten document</strong>
+                                <div class="document-content"></div>
+                            </div>
+                        </section>
+                    </div>
+
+                    
+
+                    
+
+                    
+
+                    
+                    <footer class="office-footer">© <span id="copyrightYear">2026</span> <span data-out="organisationName">Test Organisation</span>. <span data-out="copyrightText" class="placeholder">All rights reserved.</span></footer>
+                </article></body></html>
